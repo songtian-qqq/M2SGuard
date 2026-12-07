@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "m2sguard",
+  "version": "${version}",
+  "name": "M2SGuard",
+  "description": "在 FreeType 解析字体前剥离 TrueType 字节码指令（fpgm / prep / glyf），防御 Minecraft2Shell 类字体 RCE。",
+  "authors": [
+    "M2SGuard"
+  ],
+  "license": "MIT",
+  "icon": "assets/m2sguard/icon.png",
+  "environment": "client",
+  "mixins": [
+    "m2sguard.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "${minecraft_range}",
+    "java": ">=21"
+  }
+}

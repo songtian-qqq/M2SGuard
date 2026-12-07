@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.m2sguard.mixin",
+  "refmap": "m2sguard.refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "TextureUtilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

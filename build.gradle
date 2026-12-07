@@ -1,0 +1,58 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+def buildMc = project.findProperty('build_mc') ?: project.minecraft_version
+def buildYarn = project.findProperty('build_yarn') ?: project.yarn_mappings
+def buildLoader = project.findProperty('build_loader') ?: project.loader_version
+def buildRange = project.findProperty('build_range') ?: project.minecraft_range
+def buildSuffix = project.findProperty('build_suffix') ?: buildMc
+
+version = "${project.mod_version}+${buildSuffix}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${buildMc}"
+    mappings "net.fabricmc:yarn:${buildYarn}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${buildLoader}"
+}
+
+loom {
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName = "m2sguard.refmap.json"
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_range", buildRange
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version, "minecraft_range": buildRange
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = "UTF-8"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
